@@ -10,6 +10,12 @@ public class Conexion {
     private static final String PASS = "";
 
     public static Connection conectar() throws SQLException {
+        try {
+            // Esta línea es el "empujón" que le falta a Tomcat
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+        }
         return DriverManager.getConnection(URL, USER, PASS);
     }
 }

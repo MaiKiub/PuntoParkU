@@ -7,17 +7,19 @@ import java.sql.*;
 public class VehiculoDAO {
 
     public void registrarVehiculo(Vehiculo v) {
-        String sql = "INSERT INTO Vehiculo (placa, tipo, marca, id_cliente) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO Vehiculo (placa, tipo, marca, color, anio, id_cliente) VALUES (?, ?, ?, ?, ?, ?)";
+
         try (Connection con = Conexion.conectar();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, v.getPlaca());
             ps.setString(2, v.getTipo());
             ps.setString(3, v.getMarca());
-            ps.setInt(4, v.getIdCliente());
+            ps.setString(4, v.getColor());
+            ps.setInt(5, v.getAnio());
+            ps.setInt(6, v.getIdCliente());
             ps.executeUpdate();
-            System.out.println("Guardado exitoso.");
         } catch (SQLException e) {
-            System.out.println("Error al registrar: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 

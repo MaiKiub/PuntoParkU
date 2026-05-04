@@ -1,5 +1,50 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <html>
+<script>
+    function validarRegistro(event) {
+        const form = event.target;
+        const placa = form.placa.value.trim();
+        const idCliente = form.idCliente.value;
+        const anio = parseInt(form.anio.value);
+        const anioActual = new Date().getFullYear();
+
+        // Validación de campos vacíos
+        if (marca === "" || color === "") {
+            alert("Error: La marca y el color son obligatorios.");
+            event.preventDefault();
+            return false;
+        }
+
+        // 1. Validación de Placa
+        const regexPlaca = /^[A-Z0-9]+$/;
+        if (!regexPlaca.test(placa) || placa.length !== 6) {
+            alert("Error: La placa debe tener exactamente 6 caracteres alfanuméricos (sin espacios).");
+            event.preventDefault();
+            return false;
+        }
+
+        // 2. Validación de Año (No superior al actual)
+        if (anio > anioActual) {
+            alert("Error: El año del modelo (" + anio + ") no puede ser superior al año actual (" + anioActual + ").");
+            event.preventDefault();
+            return false;
+        }
+
+        // 3. Validación de ID
+        if (idCliente <= 0) {
+            alert("Error: El ID del Cliente debe ser un número positivo.");
+            event.preventDefault();
+            return false;
+        }
+
+        return true;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.querySelector('.grid-form');
+        form.addEventListener('submit', validarRegistro);
+    });
+</script>
 <head>
     <title>PuntoParkU | Registro Completo</title>
     <style>
@@ -51,8 +96,10 @@
     <form action="VehiculoServlet" method="POST" class="grid-form">
 
         <div class="full-width">
-            <label>Placa</label>
-            <input type="text" name="placa" placeholder="Ej: ABC123" required>
+        <label>Placa</label>
+            <input type="text" name="placa" placeholder="Ej: ABC123"
+                   minlength="6" maxlength="6" pattern="[A-Z0-9]+"
+                   title="La placa debe tener 6 caracteres (letras mayúsculas y números)" required>
         </div>
 
         <div>
@@ -64,14 +111,15 @@
             </select>
         </div>
 
+        <!-- Busca estas líneas y déjalas así -->
         <div>
             <label>Marca</label>
-            <input type="text" name="marca" placeholder="Ej: Toyota">
+            <input type="text" name="marca" placeholder="Ej: Toyota" required>
         </div>
 
         <div>
             <label>Color</label>
-            <input type="text" name="color" placeholder="Ej: Rojo">
+            <input type="text" name="color" placeholder="Ej: Rojo" required>
         </div>
 
         <div>
@@ -81,7 +129,7 @@
 
         <div class="full-width">
             <label>ID Propietario (Cliente)</label>
-            <input type="number" name="idCliente" required>
+            <input type="number" name="idCliente" min="1" placeholder="Número de documento" required>
         </div>
 
         <button type="submit" class="full-width">Registrar Vehículo</button>
